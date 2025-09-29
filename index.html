@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ghost Auto Aviator Signal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: #000814;
+      color: #00f7ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #ff004c;
+      text-shadow: 0 0 15px #ff004c;
+    }
+    #signal-box {
+      background: #11182a;
+      border-radius: 15px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 20px #00f7ff;
+    }
+    .signal {
+      margin: 10px 0;
+      font-size: 1.2rem;
+    }
+    .safe { color: #00ff88; }
+    .possible { color: #ffd500; }
+    .skip { color: #ff004c; }
+  </style>
+</head>
+<body>
+  <h1>🚀 Ghost Auto Aviator Signals</h1>
+  <div id="signal-box">
+    <p>Loading signals...</p>
+  </div>
+
+  <script>
+    function generateSignal() {
+      const now = new Date();
+      const time = now.toLocaleTimeString("en-GB", { hour12: false });
+      const random = Math.random();
+
+      let signal;
+      if (random > 0.7) {
+        signal = `<span class="safe">${time} – ${(5 + Math.random()*10).toFixed(2)}x (Safe ✅)</span>`;
+      } else if (random > 0.4) {
+        signal = `<span class="possible">${time} – ${(3 + Math.random()*5).toFixed(2)}x (Possible ⚡)</span>`;
+      } else {
+        signal = `<span class="skip">${time} – Skip ❌</span>`;
+      }
+
+      document.getElementById("signal-box").innerHTML =
+        `<div class="signal">${signal}</div>`;
+    }
+
+    // auto update each minute
+    generateSignal();
+    setInterval(generateSignal, 60000);
+  </script>
+</body>
+</html>
